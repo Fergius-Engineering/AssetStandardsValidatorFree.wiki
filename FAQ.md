@@ -102,3 +102,9 @@ Likely causes:
 - All checks are toggled off
 
 Check **Project Settings → Asset Standards Validator → Default Config** is set. If no config is set, the plugin uses built-in defaults and scans `/Game`.
+
+## Where do I report a bug or get help?
+
+Join the community on [Discord](https://discord.gg/Zc7Y7nYrvz) — ask questions, report bugs, and follow updates. You can also reach the menu directly from the editor: **Tools → Asset Standards Validator → Join Discord**.
+
+When reporting a bug, please include your UE version and a short description of what happened.

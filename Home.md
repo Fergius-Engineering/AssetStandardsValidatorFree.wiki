@@ -50,3 +50,7 @@ Make it yours: [set your own prefixes & folders](Configuration) · [enable valid
 Auto-fix available for: renames, folder moves, texture property corrections.
 
 The plugin ships with **300+ automated tests** covering all validators and auto-fix paths, run on every build across all supported UE versions.
+
+## Community & support
+
+Questions, bug reports, or feature ideas? Join the community on [Discord](https://discord.gg/Zc7Y7nYrvz) — get help, share feedback, and follow updates.

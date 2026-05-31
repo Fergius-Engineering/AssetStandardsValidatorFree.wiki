@@ -94,6 +94,7 @@ Accessed via **Project Settings → Plugins → Asset Standards Validator**. Sto
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `bOpenMessageLogOnIssues` | `bool` | `false` | Automatically open the Message Log when violations are found. |
+| `bAutoOpenPanel` | `bool` | `true` | Automatically open the validator panel after a validation run (Validate Selected, Validate Folder, Run Full Audit). Turn off if you work mostly in the Content Browser — explicit actions (Open in Panel, thumbnail/folder badges, the Tools menu) still open the panel. When off and the panel is already open, results are refreshed quietly without stealing focus. |
 | `bVerboseLogging` | `bool` | `false` | Enable verbose logging for all ASV log categories. Useful for diagnosing validation issues. |
 | `LogExamplesLimit` | `int32` | `50` | Maximum number of example violations to write to the output log. |
 
