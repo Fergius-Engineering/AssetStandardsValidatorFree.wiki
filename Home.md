@@ -10,6 +10,8 @@ A linter tells you an asset name is wrong. ASV shows you that right inside the C
 
 Inspired by [Allar's UE5 Style Guide](https://github.com/Allar/ue5-style-guide).
 
+![Content Browser with violation badges on folders and assets, and a hover tooltip listing an asset's violations by severity](images/asv-asset-overlay.png)
+
 ## How it differs from an ordinary linter
 
 | Ordinary linter | Asset Standards Validator |

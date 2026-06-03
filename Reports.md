@@ -6,6 +6,8 @@ Export audit results as CSV, JSON, or HTML for sharing with leads, QA, and produ
 
 There are five ways to trigger an export. All of them produce the same file formats.
 
+![Export Report — file save dialog](images/asv-export-dialog.png)
+
 | Where | How to trigger | Source data |
 | --- | --- | --- |
 | **Tools menu** | **Tools → Asset Standards Validator → Export Report...** | Runs a fresh full audit |
@@ -127,6 +129,8 @@ Each item has: `assetPath`, `assetClassName`, `packagePath`, `ruleId`, `severity
 ## HTML report
 
 A self-contained HTML file — no external dependencies, works offline. Designed for sharing with leads and producers who don't have the editor open.
+
+![HTML audit report — health score, top violations by rule and folder](images/asv-html-report.png)
 
 ### Executive summary
 

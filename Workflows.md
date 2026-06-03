@@ -12,12 +12,20 @@ ASV works out of the box for a single developer and scales up to a full studio p
 - Six validators active with sensible defaults: Naming, Folder, Texture, Blueprint, Mesh, Asset Health
 - Auto-fix available on demand for renames, texture settings, and more
 
+![Content Browser filter dropdown — Asset Standards Validator section, filter by severity](images/asv-cb-filter-severity.png)
+
+![Content Browser filter dropdown — Violations by Rule submenu](images/asv-cb-filter-rule.png)
+
 ### How to use it
 
 1. Install the plugin — no configuration needed
 2. Open the panel: **Tools → Asset Standards Validator → Open ASV Panel**
 3. Click **Run Full Audit** — results appear immediately
 4. Click **Fix** on any row to apply an auto-fix
+
+![Validation Scope dialog — enabled checkers/validators and scope path](images/asv-scope-dialog.png)
+
+![Panel Rule filter dropdown narrowing results to a single rule](images/asv-panel-filter-rule.png)
 
 > **Note:** At this level, **no triggers are active**. The plugin only runs when you click Run Full Audit — it does nothing automatically. Add triggers in a DataAsset config to change this.
 

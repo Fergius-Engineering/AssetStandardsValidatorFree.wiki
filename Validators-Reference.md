@@ -12,6 +12,8 @@ Priority levels: **P0** = critical (pipeline-breaking), **P1** = major, **P2** =
 
 Class: `UASVValidator_NamingConvention`. Checks asset names against Allar's UE5 Style Guide prefix/suffix/pattern conventions. Works via asset registry tags — no asset loading required.
 
+![Panel detail view — one violation traced from rule to validator to config to setting, with Navigate](images/asv-panel-detail.png)
+
 | Rule ID | What it checks | Default | Config property | Auto-fix |
 | --- | --- | --- | --- | --- |
 | `missing_prefix` | Asset name doesn't start with the required prefix for its class (e.g. `BP_`, `T_`, `SM_`) | On — P0 | `bCheckPrefix`, `DefaultClassPrefixes`, `ClassRules` | Yes — renames asset, adds prefix |

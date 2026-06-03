@@ -6,6 +6,10 @@ Some violations can be fixed automatically with a single click. Others require m
 
 ## What gets fixed automatically
 
+Apply a fix from the panel **Fix** button, or right-click the asset in the Content Browser and choose **Fix**.
+
+![Right-click an asset — Asset Standards Validator, then Fix Naming or Fix Folder](images/asv-context-menu-asset.png)
+
 ### Naming — renames
 
 These fixes rename the asset in place. A redirector is created at the old path automatically by the engine.
@@ -62,6 +66,8 @@ Three Blueprint rules support auto-fix via variable rename:
 ## Batch Fix
 
 Instead of fixing assets one by one, **Batch Fix** lets you apply an auto-fix to all visible results of a single rule at once.
+
+![Batch Fix dialog — review assets, edit proposed names, apply in bulk](images/asv-batch-fix-dialog.png)
 
 > **Note:** Batch Fix is available in both versions. In the demo it is **limited to 5 uses per session**.
 

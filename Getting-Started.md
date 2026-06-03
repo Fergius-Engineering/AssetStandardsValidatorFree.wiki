@@ -40,17 +40,23 @@ After installation, ASV shows a small colored badge on assets in the Content Bro
 
 Badges update automatically after each scan. Without a scan they don't appear — run one manually first (see below).
 
+![Content Browser filter chips (P0–P3, rule shortcuts) and folder violation badges in the left panel](images/asv-cb-filter-chips.png)
+
 ## First scan
 
 ### Step 1 — Open the panel
 
 Go to **Tools → Asset Standards Validator → Open ASV Panel**, or click the **ASV** button in the Level Editor toolbar.
 
+![Level editor toolbar — Run Full Audit / Open Standards Validator](images/asv-toolbar-menu.png)
+
 ### Step 2 — Run a scan
 
 Click **Run Full Audit** in the panel toolbar. The plugin scans all assets in `/Game` by default — no config needed. Results appear in the list below the toolbar.
 
 Each row shows: asset path, rule ID, description of the problem, and suggested fix.
+
+![The Standards Validator panel — full violation list, severity-colored, with toolbar and filters](images/asv-panel-full.png)
 
 ## Severity levels
 
@@ -91,6 +97,10 @@ Add triggers in your `ASVCheckerConfig` DataAsset under the *Triggers* array. Se
 ## Content Browser integration
 
 Right-click any asset or folder in the Content Browser for quick actions:
+
+![Right-click multiple selected assets — Fix N assets](images/asv-context-menu-multi.png)
+
+![Right-click a folder — batch fix with per-validator asset counts](images/asv-context-menu-folder.png)
 
 | Action | What it does |
 | --- | --- |
