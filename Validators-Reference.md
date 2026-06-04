@@ -22,7 +22,7 @@ Class: `UASVValidator_NamingConvention`. Checks asset names against Allar's UE5 
 | `missing_allowed_suffix` | World asset doesn't end with one of the allowed level suffixes (`_P`, `_Audio`, `_Lighting`, `_Geo`, `_Gameplay`) | On — P1 | `bCheckAllowedSuffix`, `ClassRules[].AllowedSuffixes` | Yes — renames, adds first allowed suffix |
 | `name_pattern_mismatch` | Name doesn't match the regex pattern or contains a disallowed substring (`__`, `-`) | Off — P1 | `bCheckNamePattern`, `NamePattern`, `DisallowSubstrings` | No |
 | `non_ascii_name` | Asset name contains non-ASCII characters (Cyrillic, CJK, etc.) | Off — P1 | `bCheckNonAsciiName` | No |
-| `junk_name` | Name starts with a placeholder/junk word: `New`, `Default`, `Untitled`, `Copy`, `Temp`, `Test`, `Example`, `Template`, `Placeholder` | Off — P1 | `bCheckJunkName`, `DisallowedNames` | Yes — strips junk word when a meaningful name remains |
+| `junk_name` | Name contains a placeholder/junk word anywhere (start, middle or end): `New`, `Default`, `Untitled`, `Copy`, `Temp`, `Test`, `Example`, `Template`, `Placeholder`. Matched as a whole word only — `Temple` or `Latest` are not flagged | Off — P1 | `bCheckJunkName`, `DisallowedNames` | Yes — strips junk word when a meaningful name remains |
 | `wrong_case` | A word segment in the asset name starts with a lowercase letter (e.g. `T_cross` instead of `T_Cross`). Skipped when the prefix itself is missing to avoid double-flagging. | Off — P2 | `bCheckPascalCase`, `PascalCasePriority` | Yes — capitalizes first letter of each name segment |
 
 #### Common prefixes (built-in defaults)
