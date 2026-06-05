@@ -124,6 +124,7 @@ Class: `UASVValidator_Blueprint`. Loads each Blueprint to inspect variable defin
 | Rule ID | What it checks | Default | Config property | Auto-fix |
 | --- | --- | --- | --- | --- |
 | `blueprint_compile_error` | Blueprint has compilation errors (BS_Error state) | On — P0 | `bCheckCompilation` | No |
+| `blueprint_compile_warning` | Blueprint compiles with warnings (BS_UpToDateWithWarnings state) — e.g. deprecated nodes after an engine upgrade | Off — P2 | `bCheckCompileWarnings` | No |
 
 > **Note:** `var_array_not_plural` and `var_missing_type_name` are off by default — they produce many false positives on real projects and require the team to adopt strict naming conventions first.<br><br> **To enable:** open `DA_ASV_AllarStyleGuide` → expand **ASVValidator_Blueprint** → set `bCheckArrayPlural` or `bCheckComplexTypeName` to true.
 

@@ -31,7 +31,7 @@ The config already contains all six validators. You don't need to add them — j
 
 | Validator class | What it checks |
 | --- | --- |
-| `ASVValidator_NamingConvention` | Asset naming: prefix, suffix, pattern, spaces, junk names |
+| `ASVValidator_NamingConvention` | Asset naming: prefix, suffix, pattern, junk names |
 | `ASVValidator_FolderStructure` | Folder placement, path format, Developers/ check |
 | `ASVValidator_Texture` | Power-of-two, max size, sRGB, compression, LODGroup |
 | `ASVValidator_Blueprint` | Variable naming, bool prefix, tooltips, compilation |

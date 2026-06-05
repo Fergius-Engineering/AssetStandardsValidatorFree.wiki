@@ -42,7 +42,7 @@ Make it yours: [set your own prefixes & folders](Configuration) · [enable valid
 
 ## What it does
 
-- **Naming Convention** — prefix, suffix, spaces, junk names, non-ASCII
+- **Naming Convention** — prefix, suffix, junk names, non-ASCII
 - **Folder Structure** — wrong location, bad path format, Developers/ check
 - **Texture** — power-of-two, max size, sRGB, compression, LOD group
 - **Blueprint** — variable naming, bool prefix, tooltips, compilation errors

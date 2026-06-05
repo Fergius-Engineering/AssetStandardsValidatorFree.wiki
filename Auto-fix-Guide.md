@@ -138,5 +138,6 @@ In the demo version, Batch Fix is limited to 200 assets per operation. If more t
 | `var_array_not_plural` | Pluralization rules are language-specific | Rename array variable to plural form |
 | `var_missing_type_name` | Correct type suffix depends on variable purpose | Rename variable to include type (e.g. `HitResult`) |
 | `blueprint_compile_error` | Error must be understood and fixed in Blueprint editor | Open Blueprint, fix compilation errors, save |
+| `blueprint_compile_warning` | Warning must be reviewed in Blueprint editor — often a deprecated node | Open Blueprint, review compile warnings, save |
 | `mesh_no_collision` | Collision type and shape depend on gameplay use | Add collision in Static Mesh Editor |
 | `mesh_no_lods` | LOD settings depend on performance budget | Set up LODs in Static Mesh Editor or via auto-LOD |
