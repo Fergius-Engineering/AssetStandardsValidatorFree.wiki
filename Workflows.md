@@ -88,7 +88,7 @@ Run a full scan and export the results from the panel toolbar. Use **HTML** for 
 
 - CI integration via commandlet — asset validation as part of the build pipeline
 - Pre-commit / pre-submit hooks — stop bad assets at the source control boundary
-- Custom validators in C++ or Blueprint — enforce studio-specific conventions that built-in rules can't express
+- Custom validators in C++ — enforce studio-specific conventions that built-in rules can't express
 - Multiple configs — different rule sets for different teams (art vs. gameplay vs. audio)
 - All validators enabled and tuned for production: max texture size, strict naming, LOD requirements
 
@@ -114,7 +114,7 @@ Use `AssetPathFilters` and `AssetClassFilters` in each config to limit which ass
 
 ### Custom validators (full version)
 
-Write validators in C++ or Blueprint that implement studio-specific rules — for example, enforcing material parameter naming, checking particle budget limits, or flagging assets without source file references. Custom validators appear in the panel alongside built-in ones and support auto-fix. See the Extension SDK documentation for the API reference.
+Write validators in C++ that implement studio-specific rules — for example, enforcing material parameter naming, checking particle budget limits, or flagging assets without source file references. They appear in the panel alongside built-in ones and support auto-fix. Validators are written in C++ only — Blueprint authoring is not supported. See the Extension SDK documentation for the API reference.
 
 ### Recommended triggers at studio scale
 

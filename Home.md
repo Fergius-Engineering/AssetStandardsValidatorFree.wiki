@@ -19,7 +19,7 @@ Inspired by [Allar's UE5 Style Guide](https://github.com/Allar/ue5-style-guide).
 | One fixed rule set | Configured per studio and per project |
 | A flat list of errors | Sorted by priority P0–P3 and by rule |
 | Fix by hand, one at a time | Batch auto-fix of hundreds of assets |
-| Name checks only | Custom validators in C++ or Blueprint |
+| Name checks only | Custom validators in C++ |
 | Console output | HTML project-health report for the lead |
 
 ## Quick start

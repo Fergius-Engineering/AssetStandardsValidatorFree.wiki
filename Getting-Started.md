@@ -2,7 +2,7 @@
 
 Install the plugin and run your first validation in under 5 minutes.
 
-Naming conventions follow [Allar's UE5 Style Guide](https://github.com/Allar/ue5-style-guide) — the de-facto community standard for Unreal Engine projects.
+Naming conventions follow [Allar's UE5 Style Guide](https://github.com/Allar/ue5-style-guide), the standard most Unreal projects use.
 
 ## Installation
 
@@ -89,7 +89,8 @@ Available triggers:
 | `OnStartup` | When the editor opens |
 | `OnAssetCreated` | When a new asset is created |
 | `OnAssetRenamed` | When an asset is renamed |
-| `OnPIE` | Before Play In Editor starts |
+| `OnPIE` | When Play In Editor starts |
+| `PreBeginPIE` | Just before Play starts, while the editor world is still whole — for level/world checks |
 | `Manual` | On demand — from the panel or Tools menu |
 
 Add triggers in your `ASVCheckerConfig` DataAsset under the *Triggers* array. See [Configuration](Configuration) for setup steps.
