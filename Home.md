@@ -1,58 +1,49 @@
 # Asset Standards Validator
 
-**More than a linter — a standards layer for your whole UE5 project.**
+Checks UE5 assets against rules for naming, folder placement, texture settings, Blueprint variables, mesh setup and stale redirectors. What fails is marked in the Content Browser: on the asset, on the folder that holds it, and as a filter in the normal filter menu.
 
-A linter tells you an asset name is wrong. ASV shows you that right inside the Content Browser, sorts it by priority, fixes it in bulk, and hands your lead a report on how clean the project is. Configured per studio, enforced everywhere.
+Fixes run in bulk. Pick a rule, look through the list of assets and proposed names, apply. After a scan the result exports to HTML, JSON or CSV, and the same scan runs from the command line for CI.
 
-- **Fixes in bulk, not just flags** — auto-fix hundreds of assets in one pass.
-- **Lives in your Content Browser** — violation badges and filters right where you work, not in a separate console.
-- **Hands your lead a project-health report** — exportable HTML audit with a health score and top issues.
-
-Inspired by [Allar's UE5 Style Guide](https://github.com/Allar/ue5-style-guide).
+Rules follow [Allar's UE5 Style Guide](https://github.com/Allar/ue5-style-guide), and every one of them can be switched off or replaced.
 
 ![Content Browser with violation badges on folders and assets, and a hover tooltip listing an asset's violations by severity](images/asv-asset-overlay.png)
 
-## How it differs from an ordinary linter
-
-| Ordinary linter | Asset Standards Validator |
-| --- | --- |
-| One fixed rule set | Configured per studio and per project |
-| A flat list of errors | Sorted by priority P0–P3 and by rule |
-| Fix by hand, one at a time | Batch auto-fix of hundreds of assets |
-| Name checks only | Custom validators in C++ |
-| Console output | HTML project-health report for the lead |
-
 ## Quick start
 
-1. **Open the panel** — from the Tools menu, open *Standards Validator*.
-2. **Run Validation** — click *Run Validation* in the panel toolbar to scan your assets.
-3. **Review & fix** — issues are color-coded by severity; click one to jump to the asset, then use *Fix* or *Fix Selected* for auto-fixable problems.
+1. Open the **Tools** menu and click **Run Full Audit**.
+2. Wait for the scan. The panel opens on its own with the results in it.
+3. Click **Navigate →** on a row to select that asset in the Content Browser.
+4. Click **Fix** on the row to apply the fix. Rows with no automatic fix have the button greyed out.
 
-Make it yours: [set your own prefixes & folders](Configuration) · [enable validators that are off by default](Validators-Reference) · [Content Browser filters, batch fix & asset icons](Getting-Started).
+The panel also opens on its own, from **Tools → Open Standards Validator** or the **Standards Validator** button in the Level Editor toolbar. Its own scan button is **Validate All**.
+
+Next: [set your own prefixes and folders](Configuration) · [turn on the rules that ship off](Validators-Reference) · [filters, batch fix and asset badges](Getting-Started).
 
 ## Quick access
 
-- [Getting Started](Getting-Started) — Install the plugin and run your first validation in under 5 minutes.
-- [Workflows](Workflows) — Usage patterns for indie devs, small teams, and full studio pipelines.
-- [Validators Reference](Validators-Reference) — All rules, what they check, defaults, and config properties.
-- [Auto-fix Guide](Auto-fix-Guide) — What gets fixed automatically and what you need to fix manually.
-- [Configuration](Configuration) — DataAsset setup, GlobalSettings reference, per-project config.
-- [Reports](Reports) — Export audit results as CSV, JSON, or HTML for leads, QA, and CI pipelines.
-- [FAQ](FAQ) — Answers to common questions and how to disable specific rules.
+- [Getting Started](Getting-Started): Install it, run the first scan, read the result.
+- [Workflows](Workflows): Three setups, from one person with no config to a studio with CI gates.
+- [Validators Reference](Validators-Reference): Every rule ID, what it catches, whether it ships on, and the property that controls it.
+- [Auto-fix Guide](Auto-fix-Guide): Which rules can fix themselves, and what you still have to do by hand.
+- [Configuration](Configuration): The config asset, the global settings, and running more than one config at once.
+- [Reports](Reports): Getting a scan out of the editor as HTML, JSON or CSV.
+- [FAQ](FAQ): Short answers, including how to switch a single rule off.
 
-## What it does
+## What it checks
 
-- **Naming Convention** — prefix, suffix, junk names, non-ASCII
-- **Folder Structure** — wrong location, bad path format, Developers/ check
-- **Texture** — power-of-two, max size, sRGB, compression, LOD group
-- **Blueprint** — variable naming, bool prefix, tooltips, compilation errors
-- **Static Mesh** — collision, LOD count, Nanite policy
-- **Asset Health** — stale redirectors
+| Category | Checks |
+| --- | --- |
+| Naming Convention | Prefix, suffix, junk names, non-ASCII, case |
+| Folder Structure | Wrong location, path format, Developers/ folder |
+| Texture | Power of two, max size, sRGB, compression, LOD group |
+| Blueprint | Variable naming, bool prefix, tooltips, compile errors |
+| Static Mesh | Collision, LOD count, Nanite policy |
+| Asset Health | Stale redirectors |
 
-Auto-fix available for: renames, folder moves, texture property corrections.
+Renames, folder moves and texture property corrections can be applied automatically. The [Validators Reference](Validators-Reference) lists which rule does what and which ones ship switched on.
 
-The plugin ships with **300+ automated tests** covering all validators and auto-fix paths, run on every build across all supported UE versions.
+The plugin carries **300+ automated tests** over the validators and the auto-fix paths. They run on every build, on every supported UE version.
 
 ## Community & support
 
-Questions, bug reports, or feature ideas? Join the community on [Discord](https://discord.gg/Zc7Y7nYrvz) — get help, share feedback, and follow updates.
+Bugs, questions and feature ideas go to [Discord](https://discord.gg/Zc7Y7nYrvz).

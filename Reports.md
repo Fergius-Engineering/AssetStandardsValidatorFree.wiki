@@ -1,39 +1,40 @@
 # Reports
 
-Export audit results as CSV, JSON, or HTML for sharing with leads, QA, and producers. Reports always reflect a complete audit snapshot — asset path, rule, severity, suggested fix — with optional milestone labels and diff tracking between runs.
+A scan can leave the editor as CSV, JSON or HTML. Every row carries the asset path, the rule it failed, the severity and the fix that was proposed, so the file stands on its own for someone who does not have the project open.
+
+You can label a report with a milestone, and if you export into the same folder twice the second one tells you what is new and what got fixed since.
 
 ## Entry points
 
-There are five ways to trigger an export. All of them produce the same file formats.
+Four ways to get one out. The file is the same whichever you use.
 
-![Export Report — file save dialog](images/asv-export-dialog.png)
+![Export Report, file save dialog](images/asv-export-dialog.png)
 
 | Where | How to trigger | Source data |
 | --- | --- | --- |
-| **Tools menu** | **Tools → Asset Standards Validator → Export Report...** | Runs a fresh full audit |
-| **ASV Panel** | Click the **Export** button in the panel toolbar | Current panel results — filtered subset or all results, your choice |
-| **Message Log** | Click **[Export Report]** in the Content Validation log after an audit | The last completed audit stored in the subsystem |
+| **Tools menu** | In the **Tools** menu, under the Asset Standards Validator heading, open the **Tools** submenu and pick **Export Report...** | Runs a fresh full audit |
+| **The panel** | **Export Report** in the panel toolbar | Whatever the panel is showing, so a filtered subset if you filtered it |
 | **Console command** | `ASV.Export <format> <output_dir> [milestone]` | Runs a fresh full audit |
 | **Commandlet (CI)** | `-run=ASVCommandlet -format=html -output=path` | Runs a fresh full audit headlessly |
 
-> **Tip:** The **ASV Panel export** is the only entry point that can export a filtered subset. If your panel shows 40 of 200 results (e.g. only P0 errors in one folder), the export can capture exactly those 40. All other entry points always run a fresh full audit.
+> **Tip:** The panel is the only one that can export part of a scan. Filter it down to 40 of 200 results, say the P0s in one folder, and that is what lands in the file. Everything else runs a fresh full audit first.
 
 ## Output files
 
 Every export writes two files to the chosen directory:
 
-- `ASV_Report_2026-04-14_14-30-00.<ext>` — timestamped file for archiving
-- `ASV_Report_latest.<ext>` — always overwritten, easy to reference from scripts
+- `ASV_Report_2026-04-14_14-30-00.<ext>`, timestamped, so old ones pile up instead of vanishing
+- `ASV_Report_latest.<ext>`, overwritten every time, which is the one to point a script at
 
-A companion file `ASV_Report_latest.asv-report.json` is also written alongside any export. It stores metadata for diff tracking — if the same checker configuration is used on the next run, the report will include a `diff` section showing new violations and resolved ones.
+A third file, `.asv-report.json`, goes into the same folder. It is bookkeeping for the diff: export again into that folder with the same checker config and the new report gains a `diff` section listing what appeared and what got fixed. Change the config and the diff is skipped, because the two runs are not comparable.
 
 ## CSV format
 
-Comma-separated values, UTF-8. Suitable for import into Excel, Google Sheets, or any data tool.
+Plain comma-separated UTF-8. Opens in Excel or Sheets, and any script can read it.
 
 ### Comment header
 
-The first lines start with `#` and are skipped by most CSV parsers. They contain audit metadata:
+The first lines begin with `#`, which most CSV parsers skip. They hold the audit metadata:
 
 ```
 # schemaVersion: 1.0
@@ -70,7 +71,7 @@ The first lines start with `#` and are skipped by most CSV parsers. They contain
 
 ## JSON format
 
-Condensed JSON, UTF-8. Structured for programmatic use — CI scripts, dashboards, trend tracking.
+Condensed UTF-8 JSON, shaped for something else to read: a CI script, a dashboard, whatever you use to watch the numbers over time.
 
 ### Top-level structure
 
@@ -93,7 +94,7 @@ Condensed JSON, UTF-8. Structured for programmatic use — CI scripts, dashboard
 | `asvVersion` | Plugin version string |
 | `milestoneLabel` | Label passed via `-milestone` or console command, or empty string |
 | `auditSource` | `fresh_audit`, `accumulated`, or `filtered` |
-| `checkerConfigNames` | Sorted array of active checker config names — used for diff matching |
+| `checkerConfigNames` | Sorted array of the active checker config names, used to decide whether two runs can be compared |
 | `scanRoots` | Array of scanned content paths, e.g. `["/Game/"]` |
 
 ### summary
@@ -111,7 +112,7 @@ Condensed JSON, UTF-8. Structured for programmatic use — CI scripts, dashboard
 
 ### diff (optional)
 
-Only present when a companion `.asv-report.json` from a previous run exists and the checker config matches exactly.
+Only there when the folder already holds an `.asv-report.json` from an earlier run and the checker config is the same one.
 
 | Field | Description |
 | --- | --- |
@@ -128,36 +129,36 @@ Each item has: `assetPath`, `assetClassName`, `packagePath`, `ruleId`, `severity
 
 ## HTML report
 
-A self-contained HTML file — no external dependencies, works offline. Designed for sharing with leads and producers who don't have the editor open.
+One self-contained HTML file. Nothing is fetched from the network, so it opens anywhere. Designed for sharing with leads and producers who don't have the editor open.
 
-![HTML audit report — health score, top violations by rule and folder](images/asv-html-report.png)
+![HTML audit report, health score, top violations by rule and folder](images/asv-html-report.png)
 
 ### Executive summary
 
-At the top: health score (color-coded green / yellow / red), total issue count with per-severity breakdown, assets scanned, top violated rules, issues by folder, and top suggested actions.
+The top of the page carries the health score in green, yellow or red, the issue count broken down by severity, how many assets were scanned, which rules were broken most, which folders hold the problems, and what to do first.
 
 ### Violations table
 
 Interactive table with:
 
-- **Search** — filters across all columns in real time
-- **Sort** — click any column header
-- **Pagination** — 50 rows per page, fast on large reports
-- **View toggle** — switch between violation-per-row and grouped-by-asset views
+- A search box that filters every column as you type
+- Sorting on any column header
+- Pages of 50 rows, so a big report stays quick in the browser
+- A toggle between one row per violation and results grouped by asset
 
 ### Health score thresholds
 
 | Score | Color | Meaning |
 | --- | --- | --- |
-| ≥ 90% | Green | Pipeline-safe — only minor issues remain |
-| 70–89% | Yellow | Needs attention — some P0/P1 violations |
-| < 70% | Red | Critical — significant P0/P1 violations found |
+| ≥ 90% | Green | Pipeline-safe, only minor issues left |
+| 70–89% | Yellow | Needs attention, there are P0 or P1 violations |
+| < 70% | Red | Critical, a lot of P0 and P1 violations |
 
-> **Tip:** Health score counts *assets*, not violations. One asset with five P0 violations still counts as one affected asset. This prevents a single badly-named asset from disproportionately tanking the score.
+> **Tip:** The health score counts assets, not violations. An asset with five P0s is one affected asset, so one badly named file cannot drag the whole score down on its own.
 
 ## Commandlet flags
 
-When running from CI, pass export flags alongside the existing commandlet arguments:
+From CI, the export flags sit alongside the rest of the commandlet arguments:
 
 ```
 UnrealEditor-Cmd.exe MyProject.uproject -run=ASVCommandlet \
@@ -171,18 +172,18 @@ UnrealEditor-Cmd.exe MyProject.uproject -run=ASVCommandlet \
 | Flag | Values | Default | Description |
 | --- | --- | --- | --- |
 | `-format` | `csv`, `json`, `html` | *none* | Export format. If omitted, no export file is written. |
-| `-output` | Directory path | *none* | Directory to write the report into. Created if it doesn't exist. |
+| `-output` | Directory path | *none* | Where to write. The folder is created if it is not there. |
 | `-milestone` | Any string | Empty | Label embedded in the report header (e.g. `Sprint-42`, `Beta-1.3`). |
 
 Exit codes:
 
-- `0` — success (or violations found but below `-severity` threshold)
-- `1` — violations found at or above `-severity`
-- `2` — export write failure (file path invalid, disk full, etc.)
+- `0`: clean, or there were violations but all of them below the `-severity` you asked about
+- `1`: something was found at `-severity` or worse
+- `2`: the report could not be written, bad path or no space
 
 ## Console command
 
-Run an export from the editor's output console or a `-ExecCmds` argument:
+There is a console command, usable from the editor's console or from `-ExecCmds`:
 
 ```
 ASV.Export html C:/Reports/MyProject Sprint-42
@@ -194,6 +195,6 @@ ASV.Export html C:/Reports/MyProject Sprint-42
 | `<output_dir>` | Yes | Directory to write to |
 | `[milestone]` | No | Optional label embedded in the report |
 
-The command runs a fresh full audit before exporting. Results are also sent to the UE Output Log and the Content Validation Message Log listing.
+It runs a full audit first, then writes the file. The results also go to the Output Log and to the Content Validation listing in the Message Log.
 
-> **Tip:** To automate exports in a build pipeline without using the commandlet, add `-ExecCmds="ASV.Export html C:/Reports;Quit"` to any editor launch command. The `Quit` command exits the editor after the export completes.
+> **Tip:** To export from a build pipeline without the commandlet, add `-ExecCmds="ASV.Export html C:/Reports;Quit"` to the editor launch command. `Quit` closes the editor once the export is done.

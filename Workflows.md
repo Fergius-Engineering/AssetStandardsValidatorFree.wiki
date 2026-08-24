@@ -1,129 +1,129 @@
 # Workflows
 
-ASV works out of the box for a single developer and scales up to a full studio pipeline. This page describes three usage levels — pick the one that matches your team size and process maturity.
+Three ways teams run this, from one person who never opens the config to a studio that gates builds on it. Pick the one that matches where you are now.
 
-## Level 1 — Zero config (Indie / Solo)
+## Level 1. Solo, no setup
 
-*Install and forget. Works with no DataAsset and no triggers.*
+Install it and start working. The plugin writes its own config the first time it runs.
 
 ### What you get
 
-- Colored badges in the Content Browser on any asset with a violation
-- Six validators active with sensible defaults: Naming, Folder, Texture, Blueprint, Mesh, Asset Health
-- Auto-fix available on demand for renames, texture settings, and more
+- A config asset at `/Game/Data/DA_ASV_AllarStyleGuide`, created for you, with a conservative rule set on
+- Badges in the Content Browser, coloured by the worst problem on the asset
+- Validation on save, on create and on rename, without touching anything
+- Auto-fix on demand for renames, folder moves and texture settings
 
-![Content Browser filter dropdown — Asset Standards Validator section, filter by severity](images/asv-cb-filter-severity.png)
+![The Asset Standards Validator section in the Content Browser filter menu, filtering by severity](images/asv-cb-filter-severity.png)
 
-![Content Browser filter dropdown — Violations by Rule submenu](images/asv-cb-filter-rule.png)
+![The Violations by Rule submenu in the same filter menu](images/asv-cb-filter-rule.png)
 
 ### How to use it
 
-1. Install the plugin — no configuration needed
-2. Open the panel: **Tools → Asset Standards Validator → Open ASV Panel**
-3. Click **Run Full Audit** — results appear immediately
-4. Click **Fix** on any row to apply an auto-fix
+1. Install the plugin. There is no configuration step.
+2. Open the **Tools** menu and click **Run Full Audit**. The panel opens when the scan finishes.
+3. Click **Fix** on a row to apply its fix.
 
-![Validation Scope dialog — enabled checkers/validators and scope path](images/asv-scope-dialog.png)
+![The Validation Scope dialog listing enabled checkers and the scope path](images/asv-scope-dialog.png)
 
-![Panel Rule filter dropdown narrowing results to a single rule](images/asv-panel-filter-rule.png)
+![The panel Rule filter narrowing results down to a single rule](images/asv-panel-filter-rule.png)
 
-> **Note:** At this level, **no triggers are active**. The plugin only runs when you click Run Full Audit — it does nothing automatically. Add triggers in a DataAsset config to change this.
+> **Note:** Four triggers are on in the default config: OnSave, OnAssetCreated, OnAssetRenamed and Manual. So single assets get validated as you work. What does not happen on its own is a full project scan, and that is deliberate: OnStartup and OnPIE are in the config but switched off.
 
-### When to run a scan
+### When to run a full scan
 
-- Before a commit — catch naming problems before they get into source control
-- When importing new assets — check prefix and folder placement
-- Before a milestone — run a full audit and fix what's easy
+- Before a commit, so bad names do not reach source control
+- After importing a batch of assets, to check prefixes and where things landed
+- Before a milestone, to see the size of the problem and clear the easy half
 
 ### Good to know
 
-- Badges only appear after you run at least one scan
-- Rename and move fixes create redirectors at the old path — safe for source control, but not undoable via Ctrl+Z
-- Texture and Blueprint property fixes *are* undoable — Ctrl+Z rolls back the entire batch
+- Badges come from scan results. An asset nobody has scanned has no badge.
+- Renames and folder moves leave a redirector at the old path. Safe for source control, but Ctrl+Z will not take them back.
+- Texture and Blueprint property fixes *do* undo, and Ctrl+Z rolls back the whole batch.
 
 ---
 
-## Level 2 — Configured (Mini-team, 2–10 people)
+## Level 2. A small team, 2 to 10 people
 
-*Set up shared rules, automatic scanning, and weekly audit reports.*
+One rule set in source control, so everyone is checked against the same thing.
 
-### What you get on top of Level 1
+### What this adds
 
-- Shared config asset checked into source control — everyone uses the same rules
-- Automatic scan on save — catches problems immediately as assets are created or changed
-- Focused rules per asset type — disable checks not relevant to your project
-- Audit reports (CSV / JSON / HTML) for leads and QA
+- A shared config asset that lives in the repo instead of one per machine
+- Rules tuned to your project, with the checks you do not care about switched off
+- Audit reports in CSV, JSON or HTML for whoever is tracking quality
 
 ### Setup steps
 
-1. Create a `DA_ASVConfig` DataAsset (right-click in Content Browser → **Miscellaneous → Data Asset → ASVCheckerConfig**)
-2. Add the validators you need and configure their properties
-3. Add the `ASVTrigger_OnSave` trigger — the plugin will scan each asset when it is saved
-4. Register the asset in **Project Settings → Plugins → Asset Standards Validator → Default Config**
-5. Commit the DataAsset to source control so everyone on the team shares it
+1. Right-click in the Content Browser and take **Asset Standards Validator → Checker Configs → Starter Template**. Every validator and trigger is there, all off.
+2. Turn on the validators you want and set their properties.
+3. Turn on the triggers you want. `OnSave` is the one that pays for itself first.
+4. Commit the asset so the whole team gets the same rules.
 
-### Recommended triggers for a small team
+There is no registration step. Every enabled config in the project is found on its own.
 
-| Trigger | When to use it |
+> **Note:** You already have `DA_ASV_AllarStyleGuide` from first run. Either edit that one and commit it, or switch it off and use your own instead. Two configs both scanning the same folders means every asset gets checked twice.
+
+### Triggers worth having on a small team
+
+| Trigger | Why |
 | --- | --- |
-| `ASVTrigger_OnSave` | Immediate feedback — flags a violation right when the asset is saved |
-| `ASVTrigger_OnAssetCreated` | Catches bad names before the creator moves on |
-| `ASVTrigger_Manual` | Keep for on-demand full audits from the panel |
+| `OnSave` | Says something is wrong at the moment the asset is saved, not a week later |
+| `OnAssetCreated` | Catches a bad name before anyone builds on top of it |
+| `Manual` | Keeps full audits available from the panel and the Tools menu |
 
 ### Custom class rules
 
-If your project has custom asset types, add `ClassRules` to the Naming and Folder validators to define the correct prefix and target folder for each class. See [Custom class rules](Configuration#custom-class-rules) for setup.
+For asset types of your own, add `ClassRules` to the Naming and Folder validators and give each class its prefix and its folder. See [Custom class rules](Configuration#custom-class-rules).
 
-### Generating audit reports
+### Audit reports
 
-Run a full scan and export the results from the panel toolbar. Use **HTML** for sharing with non-technical leads, **CSV** for spreadsheets, and **JSON** for tooling integration. See [Reports](Reports) for the full reference.
+Run a scan, then press **Export Report** in the panel toolbar and pick a file type in the save dialog. HTML for a lead, CSV for a spreadsheet, JSON for anything you script. [Reports](Reports) has the details.
 
 ---
 
-## Level 3 — Pipeline (Studio)
+## Level 3. A studio with a pipeline
 
-*Full enforcement: CI checks, pre-submit gates, custom validators for studio-specific rules.*
+The rules stop being advice. CI fails on them, and studio-specific checks get written in C++.
 
-### What you get on top of Level 2
+### What this adds
 
-- CI integration via commandlet — asset validation as part of the build pipeline
-- Pre-commit / pre-submit hooks — stop bad assets at the source control boundary
-- Custom validators in C++ — enforce studio-specific conventions that built-in rules can't express
-- Multiple configs — different rule sets for different teams (art vs. gameplay vs. audio)
-- All validators enabled and tuned for production: max texture size, strict naming, LOD requirements
+- The commandlet in the build pipeline, so a bad asset fails the build instead of a review
+- Validators of your own, in C++, for the conventions the built-in rules cannot express
+- Separate configs per team, scoped by path, so the art rules do not fire on gameplay Blueprints
 
 ### CI commandlet
 
-Run ASV from the command line using `-run=ASVCommandlet`. Use `-severity=P1` to fail the build when P1+ violations are found:
+Run the plugin headless with `-run=ASVCommandlet`. `-severity=P1` makes the process fail when anything at P1 or worse is found:
 
 ```
 UnrealEditor-Cmd.exe YourProject.uproject -run=ASVCommandlet -severity=P1 -format=html -output=C:/Reports
 ```
 
-See [Commandlet arguments](Configuration#commandlet-arguments) for all flags.
+`-format` takes `html`, `json` or `csv`, and needs `-output` alongside it. All the flags are in [Commandlet arguments](Configuration#commandlet-arguments).
 
-### Multiple config assets
+### More than one config
 
-Create separate `ASVCheckerConfig` DataAssets for different content areas. For example:
+Separate `ASVCheckerConfig` assets can cover separate parts of the project:
 
-- `DA_ASVConfig_Art` — Texture, Mesh, Naming rules for the art team
-- `DA_ASVConfig_Blueprints` — Blueprint rules for the gameplay team
-- `DA_ASVConfig_Audio` — Naming + Folder rules for audio assets only, with audio-specific path filters
+- `DA_ASVConfig_Art` for texture, mesh and naming rules over the art folders
+- `DA_ASVConfig_Blueprints` for the gameplay team's Blueprint rules
+- `DA_ASVConfig_Audio` for naming and folders under the audio paths only
 
-Use `AssetPathFilters` and `AssetClassFilters` in each config to limit which assets it covers. All enabled configs are discovered automatically — no registration needed.
+Scope each one with `AssetPathFilters` and `AssetClassFilters`. Every enabled config is discovered automatically, so watch for two of them covering the same folder.
 
 ### Custom validators (full version)
 
-Write validators in C++ that implement studio-specific rules — for example, enforcing material parameter naming, checking particle budget limits, or flagging assets without source file references. They appear in the panel alongside built-in ones and support auto-fix. Validators are written in C++ only — Blueprint authoring is not supported. See the Extension SDK documentation for the API reference.
+A validator you write in C++ shows up in the panel next to the built-in ones and can carry its own auto-fix. Material parameter naming, a particle budget, assets with no source file behind them: anything you can check in code. Validators are C++ only, there is no Blueprint authoring. The Extension SDK documentation has the API.
 
-### Recommended triggers at studio scale
+### Triggers at studio scale
 
 | Trigger | Why |
 | --- | --- |
-| `ASVTrigger_OnSave` | Inline feedback for everyone |
-| `ASVTrigger_OnAssetCreated` | Block bad names at creation time |
-| `ASVTrigger_OnAssetRenamed` | Validate after any rename |
-| `ASVTrigger_OnPIE` | Gate Play In Editor on asset health — prevents testing broken assets |
-| `ASVTrigger_Manual` | Full project audits from the panel |
+| `OnSave` | Feedback in the editor for everyone |
+| `OnAssetCreated` | Bad names caught at creation |
+| `OnAssetRenamed` | Re-checks an asset after somebody renames it |
+| `OnPIE` | Runs a scan when Play In Editor starts. It reports, it does not stop Play, and it scans everything in scope, so expect a pause. |
+| `Manual` | Full audits on demand |
 
-> **Note:** Pre-commit / pre-submit hooks (Git and Perforce) are on the roadmap and not available yet. Until then, use the CI commandlet as the enforcement gate.
+> **Note:** Pre-commit and pre-submit hooks for Git and Perforce are not built yet. Until they are, the commandlet in CI is the enforcement point.

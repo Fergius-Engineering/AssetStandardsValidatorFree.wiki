@@ -1,14 +1,16 @@
 # Getting Started
 
-Install the plugin and run your first validation in under 5 minutes.
+From zip to a first list of problems. Takes a few minutes.
 
-Naming conventions follow [Allar's UE5 Style Guide](https://github.com/Allar/ue5-style-guide), the standard most Unreal projects use.
+Naming rules follow [Allar's UE5 Style Guide](https://github.com/Allar/ue5-style-guide), which most Unreal projects already lean on.
 
 ## Installation
 
-### Step 1 — Copy the plugin
+There are two kinds of package and they install differently.
 
-Copy the `AssetStandardsValidator` folder into your project's `Plugins/` directory:
+**A precompiled package**, the demo zip or the Fab install, already has binaries in it. Put the `AssetStandardsValidator` folder into your engine, at `UE_5.x/Engine/Plugins/Marketplace/`, and there is nothing to build.
+
+**A source package** goes into the project instead:
 
 ```
 YourProject/
@@ -17,119 +19,115 @@ YourProject/
       AssetStandardsValidator.uplugin
 ```
 
-### Step 2 — Compile
+Then right-click the `.uproject`, pick **Generate Visual Studio project files**, and build the **Development Editor** configuration. From a terminal that is `Build.bat YourProjectEditor Win64 Development`. If you skip this, the editor offers to compile the plugin the first time you open the project.
 
-The full version ships with source code and must be compiled before first use.
-
-1. Right-click your `.uproject` file → **Generate Visual Studio project files**
-2. Open the solution and build the **Development Editor** configuration
-3. Or use Unreal Build Tool directly: `Build.bat YourProjectEditor Win64 Development`
-
-> **Note:** If you installed from a precompiled package (Engine/Plugins/Marketplace), skip this step — the binaries are already included.
-
-### Step 3 — Enable in the editor
-
-Open **Edit → Plugins**, find *Asset Standards Validator* under the *QA* category, and enable it. Restart the editor when prompted.
+Either way you finish in **Edit → Plugins**. Find **Asset Standards Validator** under the **Editor** category, tick it, and restart when the editor asks.
 
 ## What you see right away
 
-After installation, ASV shows a small colored badge on assets in the Content Browser — no configuration needed. The badge appears as soon as a scan has run:
+Assets that failed a check get a small badge on their icon in the Content Browser, and so does every folder that holds one. The colour is the worst thing found on that asset:
 
-- **Orange badge** — the asset has at least one issue
-- **No badge** — clean, no issues found
+| Badge | Means |
+| --- | --- |
+| Bright red | P0, something that breaks the pipeline |
+| Dark red | P1, a major violation |
+| Yellow | P2, a style violation |
+| Blue | P3, informational |
+| No badge | nothing found, or this asset has not been scanned yet |
 
-Badges update automatically after each scan. Without a scan they don't appear — run one manually first (see below).
+Badges come from scan results, so they show up after the first scan and update after every one. Hover an asset to see the list of what it failed.
 
-![Content Browser filter chips (P0–P3, rule shortcuts) and folder violation badges in the left panel](images/asv-cb-filter-chips.png)
+![Content Browser filter chips for P0 to P3 and rule shortcuts, with folder badges in the left panel](images/asv-cb-filter-chips.png)
 
 ## First scan
 
-### Step 1 — Open the panel
+Open the **Tools** menu. Under the **Asset Standards Validator** heading there is **Run Full Audit**. Click it and the scan starts; the panel opens by itself when it is done. The same thing sits on the Level Editor toolbar, as the **Standards Validator** button.
 
-Go to **Tools → Asset Standards Validator → Open ASV Panel**, or click the **ASV** button in the Level Editor toolbar.
+![The Level Editor toolbar menu with Run Full Audit and Open Standards Validator](images/asv-toolbar-menu.png)
 
-![Level editor toolbar — Run Full Audit / Open Standards Validator](images/asv-toolbar-menu.png)
+To open the panel without scanning, use **Tools → Open Standards Validator**. The panel has its own scan button, **Validate All**, which reads *Scanning...* while it works.
 
-### Step 2 — Run a scan
+By default a scan covers everything under `/Game`. Each row gives you the asset path, the rule ID, what went wrong, and the fix it proposes.
 
-Click **Run Full Audit** in the panel toolbar. The plugin scans all assets in `/Game` by default — no config needed. Results appear in the list below the toolbar.
-
-Each row shows: asset path, rule ID, description of the problem, and suggested fix.
-
-![The Standards Validator panel — full violation list, severity-colored, with toolbar and filters](images/asv-panel-full.png)
+![The Standards Validator panel with the list of results coloured by severity](images/asv-panel-full.png)
 
 ## Severity levels
 
-Every issue has a priority level:
+Every result carries a priority. Each rule has its own, and you can change it in the config.
 
-| Level | Meaning | Examples |
+| Level | Meaning | Rules that ship at this level |
 | --- | --- | --- |
-| **P0** | Pipeline-breaking | Missing prefix that breaks references, Blueprint compile error |
-| **P1** | Major violation | Asset in wrong folder, wrong texture compression |
-| **P2** | Style violation | Folder not PascalCase, missing variable tooltip |
-| **P3** | Info | Suggestions without direct impact |
+| **P0** | Breaks the pipeline | `missing_prefix`, `blueprint_compile_error`, `wrong_folder`, `texture_exceeds_max_size` |
+| **P1** | Major violation | `missing_suffix`, `texture_wrong_srgb`, `folder_not_pascal_case`, `stale_redirector` |
+| **P2** | Style violation | `texture_wrong_compression`, `bp_editable_missing_tooltip`, `mesh_no_lods`, `wrong_case` |
+| **P3** | Worth knowing, breaks nothing | `bp_editable_missing_range`, `bp_vars_uncategorized` |
 
-Start with P0 and P1 — they are most likely to break something in the pipeline. Use the **Severity** filter in the panel to focus on them.
+Start at P0 and P1. Those are the ones that cost someone a day later. The **Severity** filter in the panel narrows the list down to them.
 
 ## Fix issues
 
-Click **Fix** on any row to apply an automatic fix. Not every rule has an auto-fix — see [Auto-fix Guide](Auto-fix-Guide) for the full list.
+Rows that can fix themselves have a **Fix** button, showing the proposed value where there is one. Rows that cannot are greyed out. The [Auto-fix Guide](Auto-fix-Guide) lists which rules belong to which group.
 
-> **Warning:** **Rename and move fixes are not undoable with Ctrl+Z.** The engine creates a redirector at the old path, but the rename cannot be rolled back. Always check out your files in Perforce or commit in Git before running batch fixes. Property fixes (texture settings, Blueprint variable renames) *are* undoable — Ctrl+Z rolls back the entire batch at once.
+> **Warning:** **Renames and folder moves cannot be undone with Ctrl+Z.** The engine leaves a redirector at the old path so references keep working, but the rename itself does not roll back. Check the files out in Perforce, or commit in Git, before you run a batch fix. Property fixes are different: texture settings and Blueprint variable renames undo normally, and Ctrl+Z rolls back the whole batch in one go.
 
 ## Automatic scanning
 
-> **Note:** **Triggers are off by default.** After installation, the plugin does nothing automatically — it only runs when you click Run Full Audit. To enable automatic scanning, add triggers to your config (see [Configuration](Configuration)).
+> **Note:** The plugin writes a config on first run and four of its triggers are already on, so saving, creating or renaming an asset validates it straight away. Nothing else runs by itself: a full scan happens only when you ask for one.
 
-Available triggers:
+What the auto-created config sets up:
 
-| Trigger | When it fires |
-| --- | --- |
-| `OnSave` | When an asset is saved |
-| `OnStartup` | When the editor opens |
-| `OnAssetCreated` | When a new asset is created |
-| `OnAssetRenamed` | When an asset is renamed |
-| `OnPIE` | When Play In Editor starts |
-| `PreBeginPIE` | Just before Play starts, while the editor world is still whole — for level/world checks |
-| `Manual` | On demand — from the panel or Tools menu |
+| Trigger | When it fires | In the default config |
+| --- | --- | --- |
+| `OnSave` | An asset is saved | on |
+| `OnAssetCreated` | A new asset is created | on |
+| `OnAssetRenamed` | An asset is renamed | on |
+| `Manual` | You ask for it, from the panel or the Tools menu | on |
+| `OnStartup` | The editor opens | off, it runs a full scan |
+| `OnPIE` | Play In Editor starts | off, it runs a full scan |
+| `PreBeginPIE` | Just before Play starts, while the editor world is still whole. For level and world checks. | not added, you add it yourself |
 
-Add triggers in your `ASVCheckerConfig` DataAsset under the *Triggers* array. See [Configuration](Configuration) for setup steps.
+Triggers live in the `Triggers` array of your `ASVCheckerConfig` asset. [Configuration](Configuration) has the setup steps.
 
 ## Content Browser integration
 
-Right-click any asset or folder in the Content Browser for quick actions:
+Right-click an asset. Everything below sits under the **Asset Standards Validator** heading in the menu.
 
-![Right-click multiple selected assets — Fix N assets](images/asv-context-menu-multi.png)
+![Right-click on several selected assets, with the fix entry counting them](images/asv-context-menu-multi.png)
 
-![Right-click a folder — batch fix with per-validator asset counts](images/asv-context-menu-folder.png)
-
-| Action | What it does |
-| --- | --- |
-| **Validate Asset** | Runs all active checkers on the selected asset(s) immediately |
-| **Fix → [rule name]** | Applies auto-fix for a specific rule to all selected assets that have it |
-| **Open in Panel** | Opens the ASV panel and focuses it on this asset (single selection only) |
-| **Open Config** | Opens the checker config DataAsset that covers this asset |
-| **Ignore Asset** | Adds the asset to the global ignore list — it will be skipped by all future scans |
-
-Right-click a **folder**:
+![Right-click on a folder, with per-validator asset counts](images/asv-context-menu-folder.png)
 
 | Action | What it does |
 | --- | --- |
-| **Validate Folder** | Runs all active checkers on every asset in the selected folder(s) |
-| **Ignore Folder** | Adds the folder to the global ignore list — all assets inside are skipped |
+| **Validate Now** | Runs every active checker on the selected asset or assets, right now |
+| **Fix Issues** | Opens a submenu of the issue types found, so you can fix one type across the whole selection |
+| **Open in Standards Validator** | Opens the panel filtered down to this asset |
+| **Open Config** | Opens the checker config responsible for the errors on this asset |
+| **Add to Ignore List** | Skips these assets in every future run. The entry reads **Remove from Ignore List** once they are on it. |
 
-Ignored assets and folders are stored in **Project Settings → Plugins → Asset Standards Validator → IgnoreAssets / IgnoreFolders**.
+Right-click a **folder** and the same heading gives you:
+
+| Action | What it does |
+| --- | --- |
+| **Validate Folder** | Runs every active checker on everything in the folder, recursively |
+| **Fix Issues** | The same submenu, applied to the whole folder |
+| **Ignore This Folder** | Skips everything inside it. Reads **Stop Ignoring This Folder** afterwards. |
+
+The ignore lists are stored in **Project Settings → Plugins → Asset Standards Validator**, as `IgnoreAssets` and `IgnoreFolders`.
 
 ## Custom configuration
 
-The plugin works without a config using built-in defaults. To customize rules, scan roots, or triggers:
+You already have a config. The plugin creates `DA_ASV_AllarStyleGuide` in `/Game/Data` the first time it runs, with a conservative set of rules on. Open it to switch checks on or off.
 
-1. Right-click in the Content Browser → **Miscellaneous → Data Asset**
-2. Select **ASVCheckerConfig** as the class
-3. Add validators, configure their properties, and add triggers
+For a second config, right-click in the Content Browser and look under **Asset Standards Validator → Checker Configs**:
 
-The config is picked up automatically — no registration step needed. See [Configuration](Configuration) for the full reference.
+| Template | What you get |
+| --- | --- |
+| **Empty Config** | Nothing in it. Add the validators and triggers you want. |
+| **Starter Template** | Every validator and trigger present, all disabled. Turn on what you need. |
+| **Allar Style Guide** | The same preset the plugin creates for you on first run. |
+
+Configs are found automatically, there is no registration step. [Configuration](Configuration) has the full reference.
 
 ## CI integration
 
-For pipeline automation, use the ASV commandlet. See [Commandlet arguments](Configuration#commandlet-arguments) in Configuration.
+The plugin ships a commandlet for build pipelines. See [Commandlet arguments](Configuration#commandlet-arguments).

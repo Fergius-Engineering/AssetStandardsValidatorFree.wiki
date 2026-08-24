@@ -1,33 +1,30 @@
 # Configuration
 
-ASV has two configuration layers:
-
-1. **Global Settings** — project-wide settings in *Project Settings → Plugins → Asset Standards Validator*
-2. **DataAsset config** — per-checker rules, validators, and triggers in `UASVCheckerConfig` assets
+Configuration sits in two places. Global settings live in *Project Settings → Plugins → Asset Standards Validator* and cover the whole project: where to scan, what to skip, how much to log. The rules themselves live in `UASVCheckerConfig` assets, one or more of them, each holding its own validators and triggers.
 
 ## DataAsset setup
 
-The `UASVCheckerConfig` DataAsset controls what ASV checks and when. **The plugin creates one automatically on first run** at `Content/Data/DA_ASV_AllarStyleGuide` with all validators pre-added and conservative defaults. You don't need to create it manually.
+A `UASVCheckerConfig` asset decides what gets checked and when. You get one without asking: on first run the plugin writes `Content/Data/DA_ASV_AllarStyleGuide`, with all six validators in it and a conservative set of checks on.
 
-> **Tip:** Open `DA_ASV_AllarStyleGuide` in the Content Browser and expand the validators to see and adjust their settings.
+> **Tip:** Open `DA_ASV_AllarStyleGuide` in the Content Browser and expand any validator to see what it can check.
 
-![Checker config DataAsset — validators, triggers, and path filters](images/asv-checker-config.png)
+![The checker config asset with its validators, triggers and path filters](images/asv-checker-config.png)
 
-![Naming validator — default class prefix map (BP_, WBP_, ...)](images/asv-config-prefixes.png)
+![Naming validator, default class prefix map (BP_, WBP_, ...)](images/asv-config-prefixes.png)
 
-![Naming validator — suffix, name pattern, and case sections with priorities](images/asv-config-naming.png)
+![Naming validator, suffix, name pattern, and case sections with priorities](images/asv-config-naming.png)
 
-![Folder Structure validator — wrong folder, PascalCase, unicode, developers checks](images/asv-config-folder.png)
+![Folder Structure validator, wrong folder, PascalCase, unicode, developers checks](images/asv-config-folder.png)
 
 ![Asset Health, triggers, and asset path filters in the checker config](images/asv-config-triggers.png)
 
-### Step 1 — Open the config asset
+### Open the config asset
 
-Find `Content/Data/DA_ASV_AllarStyleGuide` in the Content Browser and double-click to open it. If it doesn't exist yet, run a validation once — the plugin creates it automatically on first use.
+Double-click `Content/Data/DA_ASV_AllarStyleGuide` in the Content Browser. If it is not there yet, run one validation and the plugin will write it.
 
-### Step 2 — Validators pre-added
+### The validators are already in it
 
-The config already contains all six validators. You don't need to add them — just expand each one to configure:
+All six are present. Expand one to configure it.
 
 | Validator class | What it checks |
 | --- | --- |
@@ -38,41 +35,42 @@ The config already contains all six validators. You don't need to add them — j
 | `ASVValidator_Mesh` | Collision, LODs, Nanite policy |
 | `ASVValidator_AssetHealth` | Stale redirectors |
 
-### Step 3 — Enable and configure checks
+### Turn checks on
 
-Expand each validator to see its properties. The defaults are conservative — most checks are off until you enable them. Toggle flags on, adjust thresholds, add custom class rules.
+Most checks ship off. That is deliberate: switching everything on for a project with history buries you in results nobody reads. Turn them on in groups, as the team agrees on each convention.
 
-**Example — enable Blueprint variable checks:**
+To turn on Blueprint variable checks:
 
 1. Expand **ASVValidator_Blueprint**
-2. Set `bCheckBoolPrefix = true` to enforce `b` prefix on boolean variables
-3. Set `bCheckPascalCase = true` to enforce PascalCase variable names
+2. Tick `bCheckBoolPrefix` so booleans have to start with `b`
+3. Tick `bCheckPascalCase` so variable names have to be PascalCase
 
-**Example — add a custom class prefix (e.g. `GA_` for Gameplay Abilities):**
+To give your own asset type a prefix, say `GA_` for Gameplay Abilities:
 
 1. Expand **ASVValidator_NamingConvention**
 2. Under **Class Rules**, click **+**
 3. Set **Class Picker** to `UGameplayAbility`
 4. Set **Prefix** to `GA_`
 
-See [Validators Reference](Validators-Reference) for all properties and off-by-default rules.
+[Validators Reference](Validators-Reference) lists every property and which rules ship off.
 
-### Step 4 — Add triggers
+### Triggers
 
-Under **Triggers**, click **+** and add the triggers you want to fire automatically:
+The auto-created config already has four triggers on, so assets get checked as you save, create and rename them. Under **Triggers** you can add the rest or clear the ones you do not want.
 
-| Trigger class | When it fires |
-| --- | --- |
-| `ASVTrigger_OnSave` | Asset saved in the editor |
-| `ASVTrigger_OnStartup` | Editor opens |
-| `ASVTrigger_OnAssetCreated` | New asset created in Content Browser |
-| `ASVTrigger_OnAssetRenamed` | Asset renamed in Content Browser |
-| `ASVTrigger_OnPIE` | Before Play In Editor starts |
-| `ASVTrigger_Manual` | On demand — triggered from the panel or Tools menu |
+| Trigger class | When it fires | In the default config |
+| --- | --- | --- |
+| `ASVTrigger_OnSave` | An asset is saved | on |
+| `ASVTrigger_OnAssetCreated` | A new asset is created | on |
+| `ASVTrigger_OnAssetRenamed` | An asset is renamed | on |
+| `ASVTrigger_Manual` | You ask for it, from the panel or the Tools menu | on |
+| `ASVTrigger_OnStartup` | The editor opens. Runs a full scan. | off |
+| `ASVTrigger_OnPIE` | Play In Editor starts. Runs a full scan, and reports only: it does not stop Play. | off |
+| `ASVTrigger_PreBeginPIE` | Just before Play starts, while the editor world is still whole. For level and world checks. | not added |
 
-### Step 5 — Set filters (optional)
+### Filters
 
-Under **Filters**, you can limit which assets this config applies to:
+Under **Filters** you can narrow what this config covers:
 
 | Property | Effect |
 | --- | --- |
@@ -80,15 +78,15 @@ Under **Filters**, you can limit which assets this config applies to:
 | `AssetClassFilters` | Only validate assets of these classes |
 | `ExcludePaths` | Skip assets under these paths |
 
-### Step 6 — Done. The config is active automatically.
+### That is the whole setup
 
-ASV discovers all `ASVCheckerConfig` DataAssets in the project automatically — no registration step needed. As long as **bEnabled** is checked on the asset, it will be picked up on the next validation run.
+Every `ASVCheckerConfig` asset in the project is found on its own. There is no registration step and no setting to point at one. If **bEnabled** is ticked, the next run uses it.
 
-> **Tip:** You can have multiple `ASVCheckerConfig` assets for different teams or content types — one for art assets with texture rules, another for Blueprints only. All enabled configs run together.
+> **Tip:** Several configs can live side by side, one for art with the texture rules, another for Blueprints only. They all run. Watch the path filters, though: two configs over the same folder check every asset in it twice.
 
 ## Global Settings reference
 
-Accessed via **Project Settings → Plugins → Asset Standards Validator**. Stored in `Config/DefaultAssetStandardsValidator.ini`.
+**Project Settings → Plugins → Asset Standards Validator**. Written to `Config/DefaultAssetStandardsValidator.ini`, so it belongs in source control.
 
 ![Project Settings, Plugins, Asset Standards Validator (global settings)](images/asv-global-settings.png)
 
@@ -106,7 +104,7 @@ Accessed via **Project Settings → Plugins → Asset Standards Validator**. Sto
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `bOpenMessageLogOnIssues` | `bool` | `false` | Automatically open the Message Log when violations are found. |
-| `bAutoOpenPanel` | `bool` | `true` | Automatically open the validator panel after a validation run (Validate Selected, Validate Folder, Run Full Audit). Turn off if you work mostly in the Content Browser — explicit actions (Open in Panel, thumbnail/folder badges, the Tools menu) still open the panel. When off and the panel is already open, results are refreshed quietly without stealing focus. |
+| `bAutoOpenPanel` | `bool` | `true` | Opens the panel after a run started by *Validate Now*, *Validate Folder* or *Run Full Audit*. Turn it off if you live in the Content Browser and read the badges there. *Open in Standards Validator* and the Tools menu still open the panel either way, and when the panel is already open its results refresh quietly instead of grabbing focus. |
 | `bVerboseLogging` | `bool` | `false` | Enable verbose logging for all ASV log categories. Useful for diagnosing validation issues. |
 | `LogExamplesLimit` | `int32` | `50` | Maximum number of example violations to write to the output log. |
 
@@ -114,15 +112,15 @@ Accessed via **Project Settings → Plugins → Asset Standards Validator**. Sto
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `IgnoreAssets` | `TArray<FString>` | Empty | Exact package paths to skip entirely (e.g. `/Game/Characters/SK_Hero`). Useful for specific assets that are intentionally non-standard. Can also be toggled via right-click → *Ignore Asset* in the Content Browser. |
-| `IgnoreFolders` | `TArray<FString>` | Empty | Folder paths excluded recursively (e.g. `/Game/ThirdPartyArt`). All assets under these folders are skipped. Can be toggled via right-click → *Ignore Folder* in the Content Browser. |
+| `IgnoreAssets` | `TArray<FString>` | Empty | Exact package paths to skip, for instance `/Game/Characters/SK_Hero`. For the handful of assets that break the rules on purpose. Right-click an asset and use *Add to Ignore List* to fill this without editing it by hand. |
+| `IgnoreFolders` | `TArray<FString>` | Empty | Folders skipped along with everything under them, for instance `/Game/ThirdPartyArt`. Right-click a folder and use *Ignore This Folder* to add one. |
 
 ### Content Browser
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `bShowAssetBadges` | `bool` | `true` | Show an orange badge on asset thumbnails when issues are found. Disable if overlays cause slowdown on very large projects. |
-| `bShowFolderBadges` | `bool` | `true` | Show an orange badge on folders when any contained asset has P0/P1 issues. UE 5.3+ only — has no effect on earlier versions. |
+| `bShowAssetBadges` | `bool` | `true` | Badge on asset thumbnails when something was found, coloured by the worst severity on that asset. Turn it off if overlays cost you frames on a very large project. |
+| `bShowFolderBadges` | `bool` | `true` | Badge on a folder when something inside it has a P0 or P1. Needs UE 5.3 or newer; on 5.0 to 5.2 it does nothing. |
 
 ### Batch
 
@@ -132,41 +130,41 @@ Accessed via **Project Settings → Plugins → Asset Standards Validator**. Sto
 
 ## Custom class rules
 
-Both the Naming and Folder validators support `ClassRules` — an array of `FASVClassRule` that override the built-in defaults for specific asset types.
+The Naming and Folder validators both take a `ClassRules` array of `FASVClassRule`. A rule overrides the built-in defaults for one asset type.
 
-![Folder class rules — World to L_ in Maps, LevelSequence to SEQ_](images/asv-config-class-rules.png)
+![Folder class rules, World to L_ in Maps, LevelSequence to SEQ_](images/asv-config-class-rules.png)
 
 ### FASVClassRule fields
 
 | Field | Description |
 | --- | --- |
 | `AssetClassName` | UE class name to match (e.g. `"MyCustomBlueprint"`). Exact match. |
-| `ClassPicker` | UClass picker — matches assets whose parent class is this class or a subclass. Use for Blueprint hierarchies. |
+| `ClassPicker` | A class picker. Matches assets whose parent class is this one or anything below it, which is what you want for Blueprint hierarchies. |
 | `Prefix` | Required prefix for this class (Naming validator) |
 | `Suffix` | Required suffix for this class (Naming validator) |
 | `AllowedSuffixes` | Set of allowed suffixes (if any are required, e.g. `_P`, `_Audio` for levels) |
 | `TargetFolders` | Allowed folder paths for this class (Folder validator) |
 
-#### Example: custom actor class
+#### Example: a custom actor class
 
-Suppose you have a custom class `MyEnemy` that extends `Character`. You want assets prefixed `NPC_` and located in `Characters/Enemies/`:
+Say you have `MyEnemy` extending `Character`, and those assets should be called `NPC_Something` and live in `Characters/Enemies/`:
 
 1. In **Naming Convention Validator → ClassRules**, add a rule with `AssetClassName = "MyEnemy"`, `Prefix = "NPC_"`
 2. In **Folder Structure Validator → ClassRules**, add a rule with `AssetClassName = "MyEnemy"`, `TargetFolders = ["/Characters/Enemies"]`
 
 ## Commandlet arguments
 
-Full reference for the CI commandlet (`-run=ASVCommandlet`):
+Everything the CI commandlet takes (`-run=ASVCommandlet`):
 
 | Argument | Default | Description |
 | --- | --- | --- |
-| `-severity=P0` | none (no failure) | Exit code 1 if violations at this severity or above exist. Values: P0, P1, P2, P3. |
+| `-severity=P0` | `P0` | Exit code 1 when anything at this severity or worse is found. Takes P0, P1, P2, P3. Leaving it out is *not* the same as switching failure off: an unset or unrecognised value falls back to P0, so a P0 violation still fails the run. |
 | `-Root=/Game/Content` | from GlobalSettings | Root path(s) to scan, comma-separated. Overrides the ScanRoots setting. |
-| `-checkers=Name1,Name2` | all enabled | Run only the named checker configs (comma-separated). Use `-all` to force all. |
-| `-MaxAssets=1000` | unlimited | Stop after this many assets. Useful for CI timeouts on large projects. |
-| `-format=html` | none | Export format: `csv`, `json`, or `html`. No export if omitted. |
+| `-checkers=Name1,Name2` | all enabled | Run only these checker configs, by name, comma-separated. `-all` forces every one of them. |
+| `-MaxAssets=1000` | unlimited | Stop after this many assets, so a huge project cannot blow the CI timeout. |
+| `-format=html` | none | `csv`, `json` or `html`. Nothing is exported without it, and it does nothing without `-output`. |
 | `-output=C:/Reports` | none | Directory to write the export. Required when using `-format`. |
 | `-milestone=Sprint-42` | empty | Optional label embedded in the report header. |
-| `-report=report.json` | none | Write JSON to this file path (legacy; prefer `-format`/`-output`). |
+| `-report=report.json` | none | Writes JSON straight to this file. Older way of doing it; `-format` with `-output` is better. |
 
-See [Reports](Reports) for full export format documentation and exit code reference.
+[Reports](Reports) covers the export formats and the exit codes.
