@@ -51,7 +51,7 @@ To read a Blueprint's variables the plugin has to load the asset, which costs a 
 
 ## How do I fail CI on validation errors?
 
-Run the commandlet with `-severity`:
+The commandlet is part of the full version ([Free and Full](Free-and-Full)). Run it with `-severity`:
 
 ```
 UnrealEditor-Cmd.exe MyProject.uproject -run=ASVCommandlet \
@@ -102,6 +102,10 @@ Usually one of these:
 - The folders are on the ignore list, in `IgnoreFolders`
 
 Open `DA_ASV_AllarStyleGuide` in `/Game/Data`, the config the plugin creates on first run, and check that it is enabled and has validators in it. Press **Scope ⓘ** in the panel toolbar to see exactly which checkers and paths the last run covered. There is nothing to register anywhere: every enabled config in the project is picked up automatically.
+
+## What is the difference between the free and the full version?
+
+Everything you do in the editor is free and uncapped: every validator, every trigger, scans and fixes of any size, the HTML report. The full version adds what runs without a person, plus the code: the command line runner for CI, JSON and CSV export, the source, your own validators in C++, and Mac and Linux builds. [The full list](Free-and-Full).
 
 ## Where do I report a bug or get help?
 

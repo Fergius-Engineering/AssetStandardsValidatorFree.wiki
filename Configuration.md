@@ -154,7 +154,7 @@ Say you have `MyEnemy` extending `Character`, and those assets should be called 
 
 ## Commandlet arguments
 
-Everything the CI commandlet takes (`-run=ASVCommandlet`):
+Everything the CI commandlet takes (`-run=ASVCommandlet`). The commandlet is in the full version, see [Free and Full](Free-and-Full):
 
 | Argument | Default | Description |
 | --- | --- | --- |
