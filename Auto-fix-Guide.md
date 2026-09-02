@@ -69,8 +69,6 @@ Clicking Fix on two hundred rows is not a plan. Batch Fix applies one rule's fix
 
 ![Batch Fix dialog, review assets, edit proposed names, apply in bulk](images/asv-batch-fix-dialog.png)
 
-> **Note:** Batch Fix works in both versions. The demo allows 5 auto-fixes per editor session, and one batch run counts as one of them no matter how many assets it touches.
-
 ### When it activates
 
 The **Fix All** button in the panel toolbar becomes active when:
@@ -112,10 +110,6 @@ Undo behavior depends on the type of fix:
 
 - **Property fixes**, meaning texture sRGB, compression, LOD group and Blueprint variable renames, all go into one UE transaction. One `Ctrl+Z` takes the whole batch back.
 - **Renames and moves** touch the disk and **do not undo with Ctrl+Z**. The engine leaves a redirector at the old path, so references survive, but the rename itself stands. Source control is your undo here.
-
-### In the demo
-
-The demo allows 5 auto-fixes per editor session, and that is the only limit on fixing. A batch run spends one of the five however many assets are in it, so it pays to filter down to a whole rule and fix it in one go rather than clicking rows. Restarting the editor gives you five more.
 
 ## What requires manual fixing
 

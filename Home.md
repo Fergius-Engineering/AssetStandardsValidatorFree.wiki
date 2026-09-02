@@ -1,12 +1,16 @@
-# Asset Standards Validator
+# Asset Standards Validator Free
 
 Checks UE5 assets against rules for naming, folder placement, texture settings, Blueprint variables, mesh setup and stale redirectors. What fails is marked in the Content Browser: on the asset, on the folder that holds it, and as a filter in the normal filter menu.
 
-Fixes run in bulk. Pick a rule, look through the list of assets and proposed names, apply. After a scan the result exports to HTML, JSON or CSV, and the same scan runs from the command line for CI.
+Fixes run in bulk. Pick a rule, look through the list of assets and proposed names, apply. After a scan the result exports to an HTML report.
 
 Rules follow [Allar's UE5 Style Guide](https://github.com/Allar/ue5-style-guide), and every one of them can be switched off or replaced.
 
-![Content Browser with violation badges on folders and assets, and a hover tooltip listing an asset's violations by severity](images/asv-asset-overlay.png)
+> **Note:** **Everything you do in the editor is here, with no limits.** Scan the whole project, fix as much as you want, export the HTML report.
+
+The full version adds the parts that run without you: the command line for CI, JSON and CSV export, the source code so you can write your own validators in C++, and Linux and Mac builds. [Side by side](Free-and-Full).
+
+[Get the full version on Fab →](https://www.fab.com/sellers/Fergius%20Engineering)
 
 ## Quick start
 
@@ -22,11 +26,10 @@ Next: [set your own prefixes and folders](Configuration) · [turn on the rules t
 ## Quick access
 
 - [Getting Started](Getting-Started): Install it, run the first scan, read the result.
-- [Workflows](Workflows): Three setups, from one person with no config to a studio with CI gates.
 - [Validators Reference](Validators-Reference): Every rule ID, what it catches, whether it ships on, and the property that controls it.
 - [Auto-fix Guide](Auto-fix-Guide): Which rules can fix themselves, and what you still have to do by hand.
 - [Configuration](Configuration): The config asset, the global settings, and running more than one config at once.
-- [Reports](Reports): Getting a scan out of the editor as HTML, JSON or CSV.
+- [Reports](Reports): Getting a scan out of the editor as an HTML report.
 - [FAQ](FAQ): Short answers, including how to switch a single rule off.
 
 ## What it checks
@@ -40,9 +43,7 @@ Next: [set your own prefixes and folders](Configuration) · [turn on the rules t
 | Static Mesh | Collision, LOD count, Nanite policy |
 | Asset Health | Stale redirectors |
 
-Renames, folder moves and texture property corrections can be applied automatically. The [Validators Reference](Validators-Reference) lists which rule does what and which ones ship switched on.
-
-The plugin carries **300+ automated tests** over the validators and the auto-fix paths. They run on every build, on every supported UE version.
+Every rule works here. Renames, folder moves and texture property corrections can be applied automatically, one at a time or a whole rule in one batch.
 
 ## Community & support
 

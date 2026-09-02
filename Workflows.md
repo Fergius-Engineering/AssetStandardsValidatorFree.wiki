@@ -84,7 +84,7 @@ Run a scan, then press **Export Report** in the panel toolbar and pick a file ty
 
 ## Level 3. A studio with a pipeline
 
-The rules stop being advice. CI fails on them, and studio-specific checks get written in C++.
+The rules stop being advice. CI fails on them, and studio-specific checks get written in C++. This level runs on the full version: the commandlet, the machine readable export and custom C++ validators all live there ([Free and Full](Free-and-Full)).
 
 ### What this adds
 

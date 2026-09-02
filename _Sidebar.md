@@ -7,4 +7,5 @@
 - [Auto-fix Guide](Auto-fix-Guide)
 - [Configuration](Configuration)
 - [Reports](Reports)
+- [Free and Full](Free-and-Full)
 - [FAQ](FAQ)

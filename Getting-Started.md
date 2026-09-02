@@ -8,7 +8,7 @@ Naming rules follow [Allar's UE5 Style Guide](https://github.com/Allar/ue5-style
 
 There are two kinds of package and they install differently.
 
-**A precompiled package**, the demo zip or the Fab install, already has binaries in it. Put the `AssetStandardsValidator` folder into your engine, at `UE_5.x/Engine/Plugins/Marketplace/`, and there is nothing to build.
+**A precompiled package**, the free zip or the Fab install, already has binaries in it. Put the `AssetStandardsValidator` folder into your engine, at `UE_5.x/Engine/Plugins/Marketplace/`, and there is nothing to build.
 
 **A source package** goes into the project instead:
 

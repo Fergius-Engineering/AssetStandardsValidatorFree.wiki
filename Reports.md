@@ -2,6 +2,8 @@
 
 A scan can leave the editor as CSV, JSON or HTML. Every row carries the asset path, the rule it failed, the severity and the fix that was proposed, so the file stands on its own for someone who does not have the project open.
 
+> **Note:** HTML is the free format. CSV and JSON, and the commandlet that writes them from CI, are in the full version. See [Free and Full](Free-and-Full).
+
 You can label a report with a milestone, and if you export into the same folder twice the second one tells you what is new and what got fixed since.
 
 ## Entry points
